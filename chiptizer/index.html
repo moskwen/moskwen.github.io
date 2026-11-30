@@ -6,6 +6,7 @@
 <meta name="description" content="Join the Android closed test for Chiptizer, the chiptune player by Moskwen Labs.">
 <meta property="og:title" content="Test Chiptizer · Moskwen Labs">
 <meta property="og:description" content="Join the group, become a tester, try Chiptizer for 14 days.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2227%2027%2054%2054%22%3E%3Crect%20x%3D%2227%22%20y%3D%2227%22%20width%3D%2254%22%20height%3D%2254%22%20rx%3D%2210%22%20fill%3D%22%23185DB0%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke-width%3D%223.5%22%20d%3D%22M42%2034H66Q74%2034%2074%2042V66Q74%2074%2066%2074H42Q34%2074%2034%2066V42Q34%2034%2042%2034Z%20M44%2028V34%20M54%2028V34%20M64%2028V34%20M44%2074V80%20M54%2074V80%20M64%2074V80%20M28%2044H34%20M28%2054H34%20M28%2064H34%20M74%2044H80%20M74%2054H80%20M74%2064H80%22%2F%3E%3Cpath%20stroke-width%3D%224%22%20d%3D%22M44%2052V62%20M54%2044V62%20M64%2048V62%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <title>Chiptizer · Moskwen Labs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -25,12 +26,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px
 .hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);position:relative;overflow:hidden;
   background:linear-gradient(180deg,#2a0f4a 0%,#5b1a6b 55%,#ff3d9a 78%,#ff9a3c 100%);}
 .hero .inner{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 120px;position:relative;z-index:2}
-.sun{position:absolute;left:50%;bottom:-70px;width:220px;height:220px;transform:translateX(-50%);border-radius:50%;
-  background:repeating-linear-gradient(180deg,#ffd36b 0 14px,transparent 14px 20px),linear-gradient(#ffd36b,#ff5f8f);
-  -webkit-mask:linear-gradient(#000 0 45%,transparent 45% 50%,#000 50% 62%,transparent 62% 66%,#000 66% 76%,transparent 76% 80%,#000 80%);
-          mask:linear-gradient(#000 0 45%,transparent 45% 50%,#000 50% 62%,transparent 62% 66%,#000 66% 76%,transparent 76% 80%,#000 80%);z-index:1}
-.grid{position:absolute;left:0;right:0;bottom:0;height:60px;z-index:1;
-  background:linear-gradient(transparent 0,var(--bg) 100%),repeating-linear-gradient(90deg,rgba(61,224,255,.55) 0 1px,transparent 1px 48px);}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ffd9ef}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,6.5vw,40px);line-height:1.1;margin:10px 0 12px;text-wrap:balance}
 .lead{max-width:52ch;margin:0;color:#ffe9f5}
@@ -60,9 +55,12 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(26px,6.5vw,40px);l
 .note strong{color:var(--fg)}
 footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
 @media (max-width:420px){.app a{width:100%;justify-content:center}}
-@media (prefers-reduced-motion:no-preference){.sun{animation:glow 6s ease-in-out infinite alternate}@keyframes glow{to{filter:brightness(1.15)}}}
 
-body{margin:0}
+
+:root{--bg:#080f16;--panel:#101c26;--line:#29424b;--fg:#edf8f6;--muted:#b1c6c8;--pink:#81f7b4;--cyan:#81f7b4;--sun:#c8fb72;--display:var(--mono)}
+body{margin:0;background:radial-gradient(#23363c 1px,transparent 1px) 0 0/14px 14px,var(--bg)}
+.hero{background:linear-gradient(90deg,#20363b55 1px,transparent 1px) 0 0/24px 24px,linear-gradient(#20363b55 1px,transparent 1px) 0 0/24px 24px,#0c1b23;border-bottom:1px solid #42695d}
+.hero .inner{padding-block:32px 18px}.hero h1{display:flex;align-items:center;gap:16px;letter-spacing:-.05em}.eyebrow{color:#8cf8ba}.lead{color:var(--muted)}.scope{display:block}.scope path{fill:none;stroke:#80ffb7;stroke-width:2}.app,.mono{background:#0b151e}.step,.mono,.app,.btn,.app a{border-radius:6px}.num,.app a{color:#092019}.num{border-radius:4px}
 </style>
 </head>
 <body>
@@ -70,11 +68,10 @@ body{margin:0}
 <header class="hero">
   <div class="inner">
     <div class="eyebrow">Moskwen Labs · closed test</div>
-    <h1>Test Chiptizer</h1>
+    <h1><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2227%2027%2054%2054%22%3E%3Crect%20x%3D%2227%22%20y%3D%2227%22%20width%3D%2254%22%20height%3D%2254%22%20rx%3D%2210%22%20fill%3D%22%23185DB0%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke-width%3D%223.5%22%20d%3D%22M42%2034H66Q74%2034%2074%2042V66Q74%2074%2066%2074H42Q34%2074%2034%2066V42Q34%2034%2042%2034Z%20M44%2028V34%20M54%2028V34%20M64%2028V34%20M44%2074V80%20M54%2074V80%20M64%2074V80%20M28%2044H34%20M28%2054H34%20M28%2064H34%20M74%2044H80%20M74%2054H80%20M74%2064H80%22%2F%3E%3Cpath%20stroke-width%3D%224%22%20d%3D%22M44%2052V62%20M54%2044V62%20M64%2048V62%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="56" height="56" alt="">Test Chiptizer</h1>
     <p class="lead">Play video game music on Android. Join the closed test and keep Chiptizer installed for 14 days.</p>
   </div>
-  <div class="sun" aria-hidden="true"></div>
-  <div class="grid" aria-hidden="true"></div>
+<svg class="scope" aria-hidden="true" width="100%" height="66" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="trace" width="240" height="66" patternUnits="userSpaceOnUse"><path d="M0 18H16V4H32V18H48V4H64V18H96V4H112V18H144V4H176V18H240"/><path opacity=".6" d="M0 42L20 25 40 42 60 25 80 42H120L140 25 160 42 180 25 200 42H240"/><path opacity=".35" d="M0 59H32V51H38V61H44V55H51V59H90V52H97V61H104V59H160V53H168V61H176V59H240"/></pattern></defs><rect width="100%" height="66" fill="url(#trace)"/></svg>
 </header>
 
 <main class="wrap">
@@ -90,7 +87,7 @@ body{margin:0}
       <h2><span class="num">2</span>Become a tester</h2>
       <p>On Google Play, tap <strong>Become a tester</strong>, then <strong>Download it on Google Play</strong>.</p>
       <div class="apps">
-        <div class="app"><div class="swatch gr" aria-hidden="true"></div><div class="name"><strong>Chiptizer</strong><span>com.moskwen.chipvault</span></div><a href="https://play.google.com/apps/testing/com.moskwen.chipvault" target="_blank" rel="noopener">Join test</a></div>
+        <div class="app"><img class="swatch" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2227%2027%2054%2054%22%3E%3Crect%20x%3D%2227%22%20y%3D%2227%22%20width%3D%2254%22%20height%3D%2254%22%20rx%3D%2210%22%20fill%3D%22%23185DB0%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20stroke-width%3D%223.5%22%20d%3D%22M42%2034H66Q74%2034%2074%2042V66Q74%2074%2066%2074H42Q34%2074%2034%2066V42Q34%2034%2042%2034Z%20M44%2028V34%20M54%2028V34%20M64%2028V34%20M44%2074V80%20M54%2074V80%20M64%2074V80%20M28%2044H34%20M28%2054H34%20M28%2064H34%20M74%2044H80%20M74%2054H80%20M74%2064H80%22%2F%3E%3Cpath%20stroke-width%3D%224%22%20d%3D%22M44%2052V62%20M54%2044V62%20M64%2048V62%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt=""><div class="name"><strong>Chiptizer</strong><span>com.moskwen.chipvault</span></div><a href="https://play.google.com/apps/testing/com.moskwen.chipvault" target="_blank" rel="noopener">Join test</a></div>
       </div>
     </section>
 
